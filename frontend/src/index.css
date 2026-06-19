@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================================================
+   Base layer – typography, form defaults, links, selection
+   =================================================================== */
+@layer base {
+  /* Typography */
+  h1 {
+    @apply text-3xl font-bold text-neutral-900;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold text-neutral-800;
+  }
+
+  h3 {
+    @apply text-xl font-semibold text-neutral-700;
+  }
+
+  h4 {
+    @apply text-lg font-medium text-neutral-700;
+  }
+
+  /* Form controls */
+  input,
+  select,
+  textarea {
+    @apply border border-neutral-300 rounded-lg px-3 py-2
+      focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+      transition-colors duration-150;
+  }
+
+  /* Links */
+  a {
+    @apply text-primary-600 underline hover:text-primary-700 transition-colors duration-150;
+  }
+
+  /* Text selection */
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+}
+
+/* ===================================================================
+   Components layer – reusable component classes
+   =================================================================== */
+@layer components {
+  /* ----- Buttons ----- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+      rounded-lg px-4 py-2 text-sm font-medium
+      transition-all duration-150
+      focus:outline-none focus:ring-2 focus:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white shadow-card
+      hover:bg-primary-700 hover:shadow-card-hover
+      focus:ring-primary-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-secondary-100 text-secondary-800
+      hover:bg-secondary-200
+      focus:ring-secondary-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-error text-white
+      hover:bg-error/90
+      focus:ring-error;
+  }
+
+  .btn-outline {
+    @apply btn border border-neutral-300 bg-white text-neutral-700
+      hover:bg-neutral-50 hover:border-neutral-400
+      focus:ring-primary-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-neutral-600
+      hover:bg-neutral-100 hover:text-neutral-900
+      focus:ring-primary-500;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* ----- Card ----- */
+  .card {
+    @apply bg-white rounded-xl shadow-card
+      transition-shadow duration-200
+      hover:shadow-card-hover;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-neutral-200;
+  }
+
+  .card-footer {
+    @apply px-6 py-4 border-t border-neutral-200;
+  }
+
+  /* ----- Alerts ----- */
+  .alert {
+    @apply flex items-start gap-3 rounded-lg px-4 py-3 text-sm;
+  }
+
+  .alert-success {
+    @apply alert bg-success-light text-success-dark;
+  }
+
+  .alert-warning {
+    @apply alert bg-warning-light text-warning-dark;
+  }
+
+  .alert-error {
+    @apply alert bg-error-light text-error-dark;
+  }
+
+  .alert-info {
+    @apply alert bg-info-light text-info-dark;
+  }
+
+  /* ----- Badge / Status ----- */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5
+      text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-success-light text-success-dark;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-light text-warning-dark;
+  }
+
+  .badge-error {
+    @apply badge bg-error-light text-error-dark;
+  }
+
+  .badge-info {
+    @apply badge bg-info-light text-info-dark;
+  }
+
+  .badge-neutral {
+    @apply badge bg-neutral-100 text-neutral-700;
+  }
+
+  /* ----- Form field wrapper ----- */
+  .form-field {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply text-sm font-medium text-neutral-700;
+  }
+
+  .form-error {
+    @apply text-xs text-error;
+  }
+
+  .form-hint {
+    @apply text-xs text-neutral-500;
+  }
+}

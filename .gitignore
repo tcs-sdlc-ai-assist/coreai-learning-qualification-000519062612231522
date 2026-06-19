@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+
+# Test coverage
+coverage/
+
+# SQLite databases
+*.sqlite
+*.db
+
+# Python
+__pycache__/
+.pytest_cache/
